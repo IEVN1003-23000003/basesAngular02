@@ -1,0 +1,80 @@
+<div class="row">
+  <div class="col-md-4">
+    <section class="card d-flex justify-content-center shadow p-3">
+      <h5 class="text-center">primera banda</h5>
+      <table class="text-center">
+        <tr *ngFor="let banda of bandas">
+          <td class="d-flex justify-content-center">
+            <input type="radio" name="pb" [(ngModel)]="resistencia.pb"  [value]="banda">
+          </td>
+          <td [style.background-color]="banda.color" class="text-white">{{ banda.nombre }}</td>
+        </tr>
+      </table>
+    </section>
+  </div>
+
+  <div class="col-md-4">
+    <section class="card d-flex justify-content-center shadow p-3">
+      <h5 class="text-center">segunda banda</h5>
+      <table class="text-center">
+        <tr *ngFor="let banda of bandas">
+          <td class="d-flex justify-content-center">
+            <input type="radio" name="sb" [(ngModel)]="resistencia.sb"  [value]="banda">
+          </td>
+          <td [style.background-color]="banda.color" class="text-white">{{ banda.nombre }}</td>
+        </tr>
+      </table>
+    </section>
+  </div>
+
+  <div class="col-md-4">
+    <section class="card d-flex justify-content-center shadow p-3">
+      <h5 class="text-center">multiplicador</h5>
+      <table class="text-center">
+        <tr *ngFor="let mult of multiplicadores">
+          <td class="d-flex justify-content-center">
+            <input type="radio" name="tb" [(ngModel)]="resistencia.tb" [value]="mult">
+          </td>
+          <td [style.background-color]="mult.color" class="text-white">{{ mult.nombre }}</td>
+        </tr>
+      </table>
+    </section>
+  </div>
+</div>
+
+<section class="card d-flex justify-content-center shadow p-3 mt-3">
+  <h5 class="text-center">tolerancia</h5>
+  <table class="text-center">
+    <tr *ngFor="let tol of tolerancias">
+      <td class="d-flex justify-content-center">
+        <input type="radio" name="porc" [(ngModel)]="resistencia.porc"  [value]="tol">
+      </td>
+      <td [style.background-color]="tol.color" class="text-white">{{ tol.nombre }}</td>
+    </tr>
+  </table>
+</section>
+
+<button (click)="calcular()" class="btn btn-primary mt-3">Calcular</button>
+
+<!--  resultados -->
+<section class="card d-flex justify-content-center shadow p-3 mt-3">
+  <h5 class="text-center">Resultado</h5>
+  <table border="1" class="mt-2 text-center w-100">
+    <tr>
+      <th [style.background-color]="resistencia.pb?.color || '#ffffff'">primera banda</th>
+      <th [style.background-color]="resistencia.sb?.color || '#ffffff'">segunda Banda</th>
+      <th [style.background-color]="resistencia.tb?.color || '#ffffff'">tercera banda</th>
+    </tr>
+    <tr>
+      <tr>
+      <th>total</th>
+      <th>valor maximo</th>
+      <th>valor minimo</th>
+    </tr>
+    <tr>
+      <td>{{ valor }}</td>
+      <td>{{ valorMax }}</td>
+      <td>{{ valorMin }}</td>
+    </tr>
+  </table>
+</section>

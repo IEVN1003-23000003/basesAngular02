@@ -1,17 +1,31 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
+ 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-
+import { HeroesListComponent } from './heroes/heroes-list/heroes-list.component';
+import { FormsModule } from '@angular/forms';
+import { HeroFilterPipe } from './heroes/hero-filter.pipe';
+import { OperasBasComponent } from './formularios/operas-bas/operas-bas.component';
+import { CinepolisComponent } from './cinepolis/cinepolis/cinepolis.component';
+import { ResistenciasComponent } from './resistencias/resistencias/resistencias.component';
+ 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+   //HeroesListComponent,
+    HeroFilterPipe,
+    OperasBasComponent,
+    CinepolisComponent,
+   ResistenciasComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
-  ],
+    AppRoutingModule,
+    FormsModule,
+    HeroesListComponent,
+    //ResistenciasComponent
+],
   providers: [],
   bootstrap: [AppComponent]
 })

@@ -1,0 +1,44 @@
+<h1 class="text-center my-4">Cinépolis</h1>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <section class="card text-center p-3 border rounded bg-light">
+            <div>
+                <p>nombre:</p>
+                <input type="text" [(ngModel)]="nombre" name="nombre">
+            </div>
+            <div>
+                <p>Cantidad de compradores:</p>
+                <input type="text" [(ngModel)]="compradores" name="compradores" (input)="calcularTotal()">
+            </div>
+            <div>
+                <p>Tarjeta Cinero:</p> <!--Si hay un cambio corre la funcion-->
+                <input type="radio" [(ngModel)]="tarjeta" name="tarjeta" value="si" (change)="calcularTotal()"> sí
+                <input type="radio" [(ngModel)]="tarjeta" name="tarjeta" value="no" (change)="calcularTotal()"> no
+            </div>
+            <div>
+                <p>Cantidad de Boletos:</p>
+                <input type="number" [(ngModel)]="boletos" name="boletos" (input)="calcularTotal()">
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <section class="card text-center p-3 border rounded bg-light">
+            <div>
+                <p >total:</p>
+                <p>{{total}}</p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <section>
+            <button class="btn btn-primary rounded-pill px-4" (click)="procesar()">Procesar</button>
+            <button class="btn btn-danger rounded-pill px-4" (click)="salir()">Salir</button>
+        </section>
+    </div>
+</div>
